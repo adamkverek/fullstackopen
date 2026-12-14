@@ -3,17 +3,17 @@ import { useState } from 'react'
 const Header = () => {
 
   return (
-  <h1>Random anecdote website</h1>
+    <h1>Random anecdote website</h1>
   )
 }
 
 
-const Button = ({text, onClick}) => {
+const Button = ({ text, onClick }) => {
 
   return (
     <div>
       <p>
-    <button onClick={onClick}>{text}</button>
+        <button onClick={onClick}>{text}</button>
       </p>
     </div>
   )
@@ -21,6 +21,11 @@ const Button = ({text, onClick}) => {
 
 
 const App = () => {
+
+
+
+
+
   const anecdotes = [
     'If it hurts, do it more often.',
     'Adding manpower to a late software project makes it later!',
@@ -33,15 +38,24 @@ const App = () => {
   ]
 
 
-   
+
   const [selected, setSelected] = useState(0)
+  const [votes, setVotes] = useState(new Array(anecdotes.length).fill(0))
 
   return (
 
     <div>
       <Header />
-      <Button text="Click for random anecdote" onClick={() => setSelected(Math.floor(Math.random() * anecdotes.length))}/>
+      <Button text="Click for random anecdote" onClick={ () => setSelected(Math.floor(Math.random() * anecdotes.length)) } />
       {anecdotes[selected]}
+      <p>has {votes[selected]} votes</p>
+      <Button text="Vote" onClick={() => { 
+        const copy = [...votes] 
+        copy[selected] += 1
+        setVotes(copy)} 
+        
+        
+        }/>
     </div>
   )
 }

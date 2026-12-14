@@ -5,15 +5,25 @@ return(
 )
   }
 
+const Part = ({part, exercise}) => {
+
+  return (
+
+<p>{part} {exercise}</p>
+
+)
+}
+
+
 const Content = ({part1, part2, part3, exercise1, exercise2, exercise3}) => {
 
   
 
   return (
     <div>
-    <p>{part1} {exercise1}</p>
-    <p>{part2} {exercise2}</p>
-    <p>{part3} {exercise3}</p>
+    <Part part={part1} exercise={exercise1}/>
+     <Part part={part2} exercise={exercise2}/>
+     <Part part={part3} exercise={exercise3}/>
     </div>
 
   )

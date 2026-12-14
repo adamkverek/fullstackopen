@@ -1,9 +1,9 @@
 import { useState } from 'react'
 
-const Header = () => {
+const Header = ({text}) => {
 
   return (
-    <h1>Random anecdote website</h1>
+    <h1>{text}</h1>
   )
 }
 
@@ -41,21 +41,26 @@ const App = () => {
 
   const [selected, setSelected] = useState(0)
   const [votes, setVotes] = useState(new Array(anecdotes.length).fill(0))
+  const [mostVotesAnecdote, setMostVotedAnecdote] = useState(null)
+  
 
   return (
 
     <div>
-      <Header />
+      <Header text="Anecdote of the day"/>
       <Button text="Click for random anecdote" onClick={ () => setSelected(Math.floor(Math.random() * anecdotes.length)) } />
       {anecdotes[selected]}
       <p>has {votes[selected]} votes</p>
       <Button text="Vote" onClick={() => { 
         const copy = [...votes] 
         copy[selected] += 1
-        setVotes(copy)} 
+        setVotes(copy)
+        setMostVotedAnecdote(anecdotes[copy.indexOf(Math.max(...copy))]);
+      } 
         
-        
-        }/>
+      }/>
+      <Header text="Anecdote with most votes"/> 
+      <p>{mostVotesAnecdote}</p>
     </div>
   )
 }

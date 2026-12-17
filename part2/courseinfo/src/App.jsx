@@ -26,9 +26,13 @@ const Header = ({ course }) => {
 }
 
 const Content = ({ course }) => {
+
+
+
   return (
     <div>
       {course.parts.map(c => <Part key={c.id} part={c} />)}
+      <p>Total of {course.parts.reduce((sum, c) => sum + c.exercises, 0)} exercises</p>
     </div>
   )
 }
@@ -36,7 +40,10 @@ const Content = ({ course }) => {
 const Part = ({ part }) => {
   return (
     <p>{part.name} {part.exercises}</p>
+   
   )
 }
+
+
 
 export default App

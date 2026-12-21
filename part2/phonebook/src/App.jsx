@@ -15,9 +15,18 @@ const App = () => {
 
   const addName = (event) => {
 
+    const filterPersons = persons.filter(p => p.name === newName)
+
+    if(filterPersons.length > 0) {
+      event.preventDefault()
+      alert(`${newName} is already added to phonebook`)
+    } else {
+
   event.preventDefault()
   setPersons(persons.concat({ name: newName }))
   setNewName('')
+
+  }
 }
 
 

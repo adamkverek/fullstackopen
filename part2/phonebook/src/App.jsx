@@ -1,13 +1,27 @@
 import { useState } from 'react'
+import { useEffect } from 'react'
+import axios from 'axios'
 import List from './components/List'
 import Search from './components/Search'
 import PersonsForm from './components/PersonsForm'
 
 
+
 const App = () => {
-  const [persons, setPersons] = useState([
-    { name: 'Arto Hellas', number: '722311233' },
-  ])
+
+  useEffect(() => {
+
+    axios
+      .get('/persons')
+      .then(response => {
+        console.log('C. completed')
+        setPersons(response.data)                  
+      })
+  }, []
+  )
+
+
+  const [persons, setPersons] = useState([])
 
   const [newName, setNewName] = useState('')
   const [newNumber, setNewNumber] = useState('')

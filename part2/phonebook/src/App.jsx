@@ -1,27 +1,7 @@
 import { useState } from 'react'
-
-
-  const List = ({ persons, searchName }) => {
-    return (
-      (searchName.length === 0) ? (
-        <div>
-          {persons
-            .map(p => (
-              <p key={p.name}>{p.name} {p.number}</p>
-            ))}
-        </div>
-      ) : (
-        <div>
-          {persons
-            .filter(p => p.name.trim().toLowerCase().includes(searchName.trim().toLowerCase()))
-            .map(p => (
-              <p key={p.name}>{p.name} {p.number}</p>
-            ))}
-        </div>
-      )
-    )
-  }
-
+import List from './components/List'
+import Search from './components/Search'
+import PersonsForm from './components/PersonsForm'
 
 
 const App = () => {
@@ -41,9 +21,11 @@ const App = () => {
     setNewNumber(event.target.value)
   }
 
-  const handleSearch = (event) => {
+   const handleSearch = (event) => {
     setSearchName(event.target.value)
   }
+
+  
 
   const addName = (event) => {
     const filterPersons = persons.filter(p => p.name === newName)
@@ -62,23 +44,17 @@ const App = () => {
 
   return (
     <div>
-      <h2>Phonebook</h2>
-      <form onSubmit={addName}>
-        <div>
-          name: <input value={newName} onChange={handleNameChange} />
-        </div>
-        <div>
-          number: <input value={newNumber} onChange={handleNumberChange} />
-        </div>
-        <div>
-          <button type="submit">add</button>
-        </div>
-      </form>
 
-      <h2>Numbers</h2>
-      <div>
-        Search: <input value={searchName} onChange={handleSearch} />
-      </div>
+      <h2>Phonebook</h2>
+
+      <Search searchName={searchName} handleSearch={handleSearch} />
+
+      <h3>Add a new</h3>
+
+      <PersonsForm addName={addName} newName={newName} handleNameChange={handleNameChange} newNumber={newNumber} handleNumberChange={handleNumberChange} />
+
+      <h3>Numbers</h3>
+
       <List persons={persons} searchName={searchName} />
     </div>
   )

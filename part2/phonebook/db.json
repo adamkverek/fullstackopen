@@ -1,13 +1,8 @@
 {
   "persons": [
     {
-      "name": "Arto Hellas",
-      "number": "040-123456",
-      "id": "1"
-    },
-    {
       "name": "Ada Lovelace",
-      "number": "39-44-5323523",
+      "number": "23233",
       "id": "2"
     },
     {
@@ -21,9 +16,14 @@
       "id": "4"
     },
     {
-      "name": "sadas",
+      "name": "Adam Kverek",
+      "number": "2323",
+      "id": "zsj5P6OZB24"
+    },
+    {
+      "name": "XCXY",
       "number": "",
-      "id": "vLvd51MGUA0"
+      "id": "pgvr2_I-mXM"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"

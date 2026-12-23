@@ -1,25 +1,19 @@
 import { useState } from 'react'
 import { useEffect } from 'react'
-import axios from 'axios'
 import List from './components/List'
 import Search from './components/Search'
 import PersonsForm from './components/PersonsForm'
-
-
+import personServices from './services/persons'
 
 const App = () => {
 
   useEffect(() => {
-
-    axios
-      .get('/persons')
-      .then(response => {
-        console.log('C. completed')
-        setPersons(response.data)                  
-      })
-  }, []
-  )
-
+       personServices
+          .getAll()
+          .then(response => {
+            setPersons(response)                  
+          })
+      }, [])
 
   const [persons, setPersons] = useState([])
 
@@ -35,40 +29,30 @@ const App = () => {
     setNewNumber(event.target.value)
   }
 
-   const handleSearch = (event) => {
+  const handleSearch = (event) => {
     setSearchName(event.target.value)
   }
 
-  
-
   const addName = (event) => {
-    const filterPersons = persons.filter(p => p.name === newName)
+
+    const filterPersons = persons.filter((p) => p.name === newName)
 
     if (filterPersons.length > 0) {
       event.preventDefault()
       alert(`${newName} is already added to phonebook`)
     } else {
       event.preventDefault()
-      axios
-      .post('/persons', { name: newName, number: newNumber })
-      .then(() => axios
-      .get('/persons')
-      .then(response => {
-        console.log('C. saved')
-        setPersons(response.data)                  
-      }))
-
-      
-  
-  
-  }
-      setNewName('')
-      setNewNumber('')
+      personServices
+        .addNamePost({ name: newName, number: newNumber })
+        .then(response => setPersons(persons.concat(response)))   
     }
+
+    setNewName('')
+    setNewNumber('')
+  }
 
   return (
     <div>
-
       <h2>Phonebook</h2>
 
       <Search searchName={searchName} handleSearch={handleSearch} />

@@ -21,49 +21,9 @@
       "id": "4"
     },
     {
-      "name": "ada",
+      "name": "sadas",
       "number": "",
-      "id": "lmn9bJQvKSg"
-    },
-    {
-      "name": "Adam Kverek",
-      "number": "",
-      "id": "Zxqu30htpwM"
-    },
-    {
-      "name": "Eva Sklenářová",
-      "number": "",
-      "id": "9Zu2dYmxFpE"
-    },
-    {
-      "name": "AD",
-      "number": "",
-      "id": "ZYkh0ZDsCGw"
-    },
-    {
-      "name": "ER",
-      "number": "",
-      "id": "bmXAmMKSdu4"
-    },
-    {
-      "name": "AASD",
-      "number": "",
-      "id": "TyVsK9o_cO0"
-    },
-    {
-      "name": "ASDWE",
-      "number": "",
-      "id": "LczdqtSJSR4"
-    },
-    {
-      "name": "GGGG",
-      "number": "",
-      "id": "oG0i3H48CtQ"
-    },
-    {
-      "name": "SAD",
-      "number": "",
-      "id": "kEFsfuD3AmM"
+      "id": "vLvd51MGUA0"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"
